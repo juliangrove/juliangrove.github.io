@@ -71,6 +71,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
+<link href="../quantifiers/conservativity.html" rel="next">
+<link href="../quantifiers/assignment1.html" rel="prev">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
@@ -151,9 +153,7 @@ window.Quarto = {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item">
-      Introduction to semantics
-      </li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../quantifiers/overview.html">Quantification</a></li><li class="breadcrumb-item"><a href="../quantifiers/quantificational_determiners.html">Quantificational determiners</a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -543,6 +543,24 @@ window.Quarto = {
  <span class="menu-text">Assignment</span></a>
   </div>
 </li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../quantifiers/quantificational_determiners.html" class="sidebar-item-text sidebar-link active">
+ <span class="menu-text">Quantificational determiners</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../quantifiers/conservativity.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Conservativity</span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="../quantifiers/assignment2.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Assignment</span></a>
+  </div>
+</li>
       </ul>
   </li>
     </ul>
@@ -566,7 +584,7 @@ window.Quarto = {
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
-<header id="title-block-header" class="quarto-title-block default">
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../quantifiers/overview.html">Quantification</a></li><li class="breadcrumb-item"><a href="../quantifiers/quantificational_determiners.html">Quantificational determiners</a></li></ol></nav>
 <div class="quarto-title">
 <div class="quarto-title-block"><div><h1 class="title">Quantificational determiners</h1><button type="button" class="btn code-tools-button" id="quarto-code-tools-source"><i class="bi"></i> Code</button></div></div>
 </div>
@@ -599,7 +617,7 @@ window.Quarto = {
 </div>
 <p>We’ve now talked about quantifiers—expressions of syntactic category <span class="math inline">\((s/(np\backslash s))\)</span> (at least, when they occur in subject position).</p>
 <p>Let’s begin analyzing the quantificational determiners that quantifiers arise from. Quantificational determiners are expressions like <em>every</em>, <em>some</em>, and <em>no</em>—they combine with a noun (e.g.,<em>dog</em>), or a modified noun (e.g., <em>furry dog</em>), to their right, in order to produce a quantifier. Hence, the syntactic category of a quantificational determiner—at least, when it gives rise to a quantifier that can occur in subject position—should be <span class="math inline">\(((s/(np\backslash s))/n)\)</span>.</p>
-<p>Moreover, because quantificational determiners have this syntactic category, we can also determine their semantic type to be <span class="math inline">\(((e → t) → ((e → t) → t))\)</span>. The noun (or modified noun) they combine with has semantic type <span class="math inline">\((e → t)\)</span>, as does the verb phrase they combine with next. The main function of a quantificational determiner is therefore to say something about the relation between the meaning of the noun and the meaning of the verb phrase; for example, maybe everything in the set characterized by the noun has to also be in the set characterized by the verb phrase, as in the case of the determiner <em>every</em>; or maybe, the two sets have to overlap—i.e., share some elements—as in the case of <em>some</em>; or not overlap at all, as in the case of <em>no</em>.</p>
+<p>Moreover, because quantificational determiners have this syntactic category, we can also determine their semantic type to be <span class="math inline">\(((e → t) → ((e → t) → t))\)</span>. The noun they combine with has semantic type <span class="math inline">\((e → t)\)</span>, as does the verb phrase that the resulting quantifier (e.g., <em>some dog</em>) combines with next. The main function of a quantificational determiner is therefore to say something about the relation between the meaning of the noun and the meaning of the verb phrase; for example, maybe everything in the set characterized by the noun has to also be in the set characterized by the verb phrase, as in the case of the determiner <em>every</em>; or maybe, the two sets have to overlap—i.e., share some elements—as in the case of <em>some</em>; or not overlap at all, as in the case of <em>no</em>.</p>
 <section id="every" class="level3">
 <h3 class="anchored" data-anchor-id="every">Every</h3>
 <p>Recall that we provided the “lexical entry” for <em>every dog</em> given in (1).</p>
@@ -618,9 +636,9 @@ window.Quarto = {
 <ol start="3" class="example" type="1">
 <li><span class="math inline">\(⟨\textit{no dogs}, (λf.\ct{dog}_{SET} ∩ f_{SET} = \varnothing)⟩ ⊢ (s/(np\backslash s))\)</span></li>
 </ol>
-<p>In this case, if we change the syntactic category and abstract over the noun phrase meaning, we end up with the result in (4).</p>
+<p>In this case, if we change the syntactic category and abstract over the meaning of the noun, we end up with the result in (4).</p>
 <ol start="4" class="example" type="1">
-<li><span class="math inline">\(⟨\textit{no}, (λf.(λg.f_{SET} ∩ g_{SET} = \varnothing)⟩ ⊢ ((s/(np\backslash s))/n)\)</span></li>
+<li><span class="math inline">\(⟨\textit{no}, (λf.(λg.f_{SET} ∩ g_{SET} = \varnothing))⟩ ⊢ ((s/(np\backslash s))/n)\)</span></li>
 </ol>
 <p>Thus once <em>no</em> combines with the noun to its right, and then the verb phrase, it gives you a sentence whose value is <span class="math inline">\(\true\)</span> just in case the sets characterized by the noun and verb phrase, respectively, have an empty intersection.</p>
 </section>
@@ -1120,7 +1138,19 @@ window.Quarto = {
       }
     }
   });
-  </script><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
+  </script>
+<nav class="page-navigation">
+  <div class="nav-page nav-page-previous">
+      <a href="../quantifiers/assignment1.html" class="pagination-link" aria-label="Assignment">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Assignment</span>
+      </a>          
+  </div>
+  <div class="nav-page nav-page-next">
+      <a href="../quantifiers/conservativity.html" class="pagination-link" aria-label="Conservativity">
+        <span class="nav-page-text">Conservativity</span> <i class="bi bi-arrow-right-short"></i>
+      </a>
+  </div>
+</nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Source Code</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "Quantificational determiners"</span></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="an">bibliography:</span><span class="co"> ../../semantics.bib</span></span>
@@ -1155,7 +1185,7 @@ window.Quarto = {
 <span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>Hence, the syntactic category of a quantificational determiner---at least, when it gives rise to a quantifier that can occur in subject position---should be $((s/(np\backslash s))/n)$.</span>
 <span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a>Moreover, because quantificational determiners have this syntactic category, we can also determine their semantic type to be $((e → t) → ((e → t) → t))$.</span>
-<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a>The noun (or modified noun) they combine with has semantic type $(e → t)$, as does the verb phrase they combine with next.</span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a>The noun they combine with has semantic type $(e → t)$, as does the verb phrase that the resulting quantifier (e.g., *some dog*) combines with next.</span>
 <span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a>The main function of a quantificational determiner is therefore to say something about the relation between the meaning of the noun and the meaning of the verb phrase;</span>
 <span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a>for example, maybe everything in the set characterized by the noun has to also be in the set characterized by the verb phrase, as in the case of the determiner *every*;</span>
 <span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a>or maybe, the two sets have to overlap---i.e., share some elements---as in the case of *some*;</span>
@@ -1183,9 +1213,9 @@ window.Quarto = {
 <span id="cb1-60"><a href="#cb1-60" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-61"><a href="#cb1-61" aria-hidden="true" tabindex="-1"></a>(@ex-no-dogs-lex) $⟨\textit{no dogs}, (λf.\ct{dog}_{SET} ∩ f_{SET} = \varnothing)⟩ ⊢ (s/(np\backslash s))$</span>
 <span id="cb1-62"><a href="#cb1-62" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-63"><a href="#cb1-63" aria-hidden="true" tabindex="-1"></a>In this case, if we change the syntactic category and abstract over the noun phrase meaning, we end up with the result in (@ex-no-lex).</span>
+<span id="cb1-63"><a href="#cb1-63" aria-hidden="true" tabindex="-1"></a>In this case, if we change the syntactic category and abstract over the meaning of the noun, we end up with the result in (@ex-no-lex).</span>
 <span id="cb1-64"><a href="#cb1-64" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-65"><a href="#cb1-65" aria-hidden="true" tabindex="-1"></a>(@ex-no-lex) $⟨\textit{no}, (λf.(λg.f_{SET} ∩ g_{SET} = \varnothing)⟩ ⊢ ((s/(np\backslash s))/n)$</span>
+<span id="cb1-65"><a href="#cb1-65" aria-hidden="true" tabindex="-1"></a>(@ex-no-lex) $⟨\textit{no}, (λf.(λg.f_{SET} ∩ g_{SET} = \varnothing))⟩ ⊢ ((s/(np\backslash s))/n)$</span>
 <span id="cb1-66"><a href="#cb1-66" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-67"><a href="#cb1-67" aria-hidden="true" tabindex="-1"></a>Thus once *no* combines with the noun to its right, and then the verb phrase, it gives you a sentence whose value is $\true$ just in case the sets characterized by the noun and verb phrase, respectively, have an empty intersection.</span>
 <span id="cb1-68"><a href="#cb1-68" aria-hidden="true" tabindex="-1"></a></span>
