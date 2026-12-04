@@ -2,45 +2,56 @@
   {
     "objectID": "mild_context-sensitivity/assignment7.html",
     "href": "mild_context-sensitivity/assignment7.html",
-    "title": "Assignment 7",
+    "title": "Assignment 7 / Final exam",
     "section": "",
-    "text": "Due on Wednesday, December 1st.",
+    "text": "Due on Wednesday, December 9th.",
     "crumbs": [
       "Mild context-sensitivity",
-      "Assignment 7"
+      "Assignment 7 / Final exam"
     ]
   },
   {
     "objectID": "mild_context-sensitivity/assignment7.html#part-1",
     "href": "mild_context-sensitivity/assignment7.html#part-1",
-    "title": "Assignment 7",
+    "title": "Assignment 7 / Final exam",
     "section": "Part 1",
     "text": "Part 1\nRead Stabler (1997). (It’s on Canvas.)\nNote that Stabler’s definition of MGs is technically distinct from the one we have been assuming. The definitions are “weakly equivalent”, in the sense that they generate the same class of languages. In Parts 2 and 3 of this assignment, assume the definition we’ve been using in class.",
     "crumbs": [
       "Mild context-sensitivity",
-      "Assignment 7"
+      "Assignment 7 / Final exam"
     ]
   },
   {
     "objectID": "mild_context-sensitivity/assignment7.html#part-2",
     "href": "mild_context-sensitivity/assignment7.html#part-2",
-    "title": "Assignment 7",
+    "title": "Assignment 7 / Final exam",
     "section": "Part 2",
     "text": "Part 2\n(70 points)\n\nA\n(30 points)\nRecall Part 2 of Assignment 5.\nYou were asked to provide a CFG in this exercise. Provide a MG that generates exactly the same language as the relevant CFG generates.\n\n\nB\n(40 points)\nModify the MG you specified above so that it also generates the sentence in (1) as an \\(\\mathtt{s}\\).\n\nJo knows who the cat with the telescope saw.\n\nNow consider the following two strings:\n\nJo knows who the cat with slept.\nJo knows who saw who.\n\nDoes the MG you defined above generate either (or both) of these sentences? Provide a derivation of whatever sentence(s) it generates, and briefly explain why it doesn’t generate whatever sentence(s) it doesn’t generate.",
     "crumbs": [
       "Mild context-sensitivity",
-      "Assignment 7"
+      "Assignment 7 / Final exam"
     ]
   },
   {
     "objectID": "mild_context-sensitivity/assignment7.html#part-3",
     "href": "mild_context-sensitivity/assignment7.html#part-3",
-    "title": "Assignment 7",
+    "title": "Assignment 7 / Final exam",
     "section": "Part 3",
     "text": "Part 3\n(30 points)\nConsider the following MG, which generates the language: \\[\\{a^{n}b^{n}c^{n} ∣ n ≥ 0\\}\\]\n\\(\\begin{align*}\nb &∷ \\mathtt{{=}t}\\ \\mathtt{{=}c}\\ \\mathtt{u}\\ \\mathtt{{-}u} \\\\\nc &∷ \\mathtt{c} \\\\\na &∷ \\mathtt{{=}u}\\ \\mathtt{{+}a}\\ \\mathtt{t}\\ \\mathtt{{-}a} \\\\\nϵ &∷ \\mathtt{t}\\ \\mathtt{{-}a} \\\\\nϵ &∷ \\mathtt{{=}t}\\ \\mathtt{{+}u}\\ \\mathtt{t} \\\\\nϵ &∷ \\mathtt{{=}t}\\ \\mathtt{{+}a}\\ \\mathtt{s} \\\\\n\\end{align*}\\)\n\nA\n(15 points)\nUse this MG to derive the strings \\(abc\\), \\(aabbcc\\), and \\(aaabbbccc\\).\n\n\nB\n(15 points)\nModify this MG so that it generates the language: \\[\\{d^{n}a^{n}b^{n}c^{n} ∣ n ≥ 0\\}\\]\n\\(\\textbf{Hint}\\): use the same trick used in the above MG for moving \\(\\textit{a}\\) to the left in order to move \\(\\textit{d}\\) to the left. That is, first have \\(\\textit{d}\\) select \\(\\textit{a}\\); then allow \\(\\textit{d}\\) to move only after \\(\\textit{a}\\) has moved. Note that you may need to introduce new syntactic features (including new selector and selectee features) in the modified grammar.",
     "crumbs": [
       "Mild context-sensitivity",
-      "Assignment 7"
+      "Assignment 7 / Final exam"
+    ]
+  },
+  {
+    "objectID": "mild_context-sensitivity/assignment7.html#part-4",
+    "href": "mild_context-sensitivity/assignment7.html#part-4",
+    "title": "Assignment 7 / Final exam",
+    "section": "Part 4",
+    "text": "Part 4\n(20 points)\nConstruct a linear bounded automaton (LBA) that decides the language \\(\\{d^{n}a^{n}b^{n}c^{n} ∣ n ≥ 0\\}\\). Recall that an LBA is a Turing machine whose tape usage is bounded by a linear function of the length of the input string. For this exercise, you could design a Turing machine that can read and overwrite cells initially occupied by any symbol in the input string, as well as move to the two boundary symbols \\(\\#\\) on either side of the input string, but that it cannot move beyond those boundary symbols.",
+    "crumbs": [
+      "Mild context-sensitivity",
+      "Assignment 7 / Final exam"
     ]
   },
   {
