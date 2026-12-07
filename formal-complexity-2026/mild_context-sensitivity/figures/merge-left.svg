@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 510 176" width="510" height="176" role="img" aria-label="Merge, left-selection: Merge(tree with head x= gamma, tree with head x delta) equals a tree rooted in a right arrow (-&gt;) whose left child is the selectee tree (head delta) and right child the selector tree (head gamma).">
+<title>Merge, left-selection: Merge(tree with head x= gamma, tree with head x delta) equals a tree rooted in a right arrow (-&gt;) whose left child is the selectee tree (head delta) and right child the selector tree (head gamma).</title>
+<g fill="currentColor" stroke="none">
+<g stroke="currentColor" stroke-width="1.4" fill="none" stroke-linejoin="round" stroke-linecap="round">
+<path d="M90,42 Q76,97.0 90,152" fill="none" />
+<polygon points="127,50 97,110 157,110" />
+<line x1="127" y1="50" x2="127" y2="124" />
+<polygon points="212,50 182,110 242,110" />
+<line x1="212" y1="50" x2="212" y2="124" />
+<path d="M254,42 Q268,97.0 254,152" fill="none" />
+<path d="M398,28 L422,28 M416,23.2 L422,28 L416,32.8" />
+<line x1="406" y1="40" x2="360" y2="64" />
+<line x1="414" y1="40" x2="460" y2="64" />
+<polygon points="360,64 330,124 390,124" />
+<line x1="360" y1="64" x2="360" y2="138" />
+<polygon points="460,64 430,124 490,124" />
+<line x1="460" y1="64" x2="460" y2="138" />
+</g>
+<text x="8" y="99" font-family="'Latin Modern Roman', 'LM Roman 10', 'STIX Two Text', 'Times New Roman', serif" font-size="21" text-anchor="start">Merge</text>
+<text x="127" y="142" text-anchor="middle" font-size="16"><tspan font-family="'Latin Modern Mono', 'LM Mono 10', 'Courier New', ui-monospace, monospace">x=</tspan><tspan dx="4" font-family="'Latin Modern Roman', 'LM Roman 10', 'STIX Two Text', 'Times New Roman', serif" font-style="italic" font-size="18">γ</tspan></text>
+<text x="170" y="118" font-family="'Latin Modern Roman', 'LM Roman 10', 'STIX Two Text', 'Times New Roman', serif" font-size="22" text-anchor="start">,</text>
+<text x="212" y="142" text-anchor="middle" font-size="16"><tspan font-family="'Latin Modern Mono', 'LM Mono 10', 'Courier New', ui-monospace, monospace">x</tspan><tspan dx="4" font-family="'Latin Modern Roman', 'LM Roman 10', 'STIX Two Text', 'Times New Roman', serif" font-style="italic" font-size="18">δ</tspan></text>
+<text x="286" y="103" font-family="'Latin Modern Roman', 'LM Roman 10', 'STIX Two Text', 'Times New Roman', serif" font-size="22" text-anchor="middle">=</text>
+<text x="360" y="156" text-anchor="middle" font-size="16"><tspan font-family="'Latin Modern Roman', 'LM Roman 10', 'STIX Two Text', 'Times New Roman', serif" font-style="italic" font-size="18">δ</tspan></text>
+<text x="460" y="156" text-anchor="middle" font-size="16"><tspan font-family="'Latin Modern Roman', 'LM Roman 10', 'STIX Two Text', 'Times New Roman', serif" font-style="italic" font-size="18">γ</tspan></text>
+</g>
+</svg>

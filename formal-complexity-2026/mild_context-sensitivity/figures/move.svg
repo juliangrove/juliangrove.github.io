@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 548 196" width="548" height="196" role="img" aria-label="Move: Move(tree whose head has features +x gamma and which contains a subtree whose head has features -x delta) equals a tree rooted in a right arrow (-&gt;) whose left child is the moved subtree (head delta) and right child the original tree (head gamma), with a trace t where the subtree was.">
+<title>Move: Move(tree whose head has features +x gamma and which contains a subtree whose head has features -x delta) equals a tree rooted in a right arrow (-&gt;) whose left child is the moved subtree (head delta) and right child the original tree (head gamma), with a trace t where the subtree was.</title>
+<g fill="currentColor" stroke="none">
+<g stroke="currentColor" stroke-width="1.4" fill="none" stroke-linejoin="round" stroke-linecap="round">
+<path d="M80,22 Q66,97.0 80,172" fill="none" />
+<path d="M198.30,110 L100,110 L165,30 L230,110 L213.70,110" />
+<line x1="165" y1="30" x2="165" y2="124" />
+<polygon points="206,88 192,128 220,128" />
+<line x1="206" y1="88" x2="206" y2="142" />
+<path d="M252,22 Q266,97.0 252,172" fill="none" />
+<path d="M406,28 L430,28 M424,23.2 L430,28 L424,32.8" />
+<line x1="414" y1="40" x2="362" y2="64" />
+<line x1="422" y1="40" x2="472" y2="64" />
+<polygon points="362,64 344,114 380,114" />
+<line x1="362" y1="64" x2="362" y2="128" />
+<polygon points="472,64 407,144 537,144" />
+<line x1="472" y1="64" x2="472" y2="158" />
+<line x1="513" y1="136" x2="513" y2="158" />
+</g>
+<text x="8" y="103" font-family="'Latin Modern Roman', 'LM Roman 10', 'STIX Two Text', 'Times New Roman', serif" font-size="21" text-anchor="start">Move</text>
+<text x="165" y="142" text-anchor="middle" font-size="16"><tspan font-family="'Latin Modern Mono', 'LM Mono 10', 'Courier New', ui-monospace, monospace">+x</tspan><tspan dx="4" font-family="'Latin Modern Roman', 'LM Roman 10', 'STIX Two Text', 'Times New Roman', serif" font-style="italic" font-size="18">γ</tspan></text>
+<text x="206" y="160" text-anchor="middle" font-size="16"><tspan font-family="'Latin Modern Mono', 'LM Mono 10', 'Courier New', ui-monospace, monospace">-x</tspan><tspan dx="4" font-family="'Latin Modern Roman', 'LM Roman 10', 'STIX Two Text', 'Times New Roman', serif" font-style="italic" font-size="18">δ</tspan></text>
+<text x="282" y="103" font-family="'Latin Modern Roman', 'LM Roman 10', 'STIX Two Text', 'Times New Roman', serif" font-size="22" text-anchor="middle">=</text>
+<text x="362" y="146" text-anchor="middle" font-size="16"><tspan font-family="'Latin Modern Roman', 'LM Roman 10', 'STIX Two Text', 'Times New Roman', serif" font-style="italic" font-size="18">δ</tspan></text>
+<text x="472" y="176" text-anchor="middle" font-size="16"><tspan font-family="'Latin Modern Roman', 'LM Roman 10', 'STIX Two Text', 'Times New Roman', serif" font-style="italic" font-size="18">γ</tspan></text>
+<text x="513" y="176" text-anchor="middle" font-size="16"><tspan font-family="'Latin Modern Roman', 'LM Roman 10', 'STIX Two Text', 'Times New Roman', serif" font-style="italic" font-size="18">t</tspan></text>
+</g>
+</svg>
