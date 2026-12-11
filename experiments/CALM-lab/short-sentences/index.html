@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8">
+  <title>How natural is this sentence?</title>
+
+  <!--JS-->
+
+  <!-- external general utilities
+       (these are hosted on someone else's site; consider copying the
+       shared/ folder into your own repo so the experiment can't break
+       if that site changes) -->
+  <script src="https://juliangrove.github.io/experiments/prior-only/shared/js/jquery-1.11.1.min.js"></script>
+  <script src="https://juliangrove.github.io/experiments/prior-only/shared/full-projects/jquery-ui/jquery-ui.min.js"></script>
+  <script src="https://juliangrove.github.io/experiments/prior-only/shared/js/underscore-min.js"></script>
+
+  <!-- cocolab experiment logic -->
+  <script src="https://juliangrove.github.io/experiments/prior-only/shared/js/exp-V2.js"></script>
+  <script src="https://juliangrove.github.io/experiments/prior-only/shared/js/stream-V2.js"></script>
+
+  <!-- cocolab general utilities -->
+  <script src="https://juliangrove.github.io/experiments/prior-only/shared/js/mmturkey.js"></script>
+  <script src="https://juliangrove.github.io/experiments/prior-only/shared/js/browserCheck.js"></script>
+  <script src="https://juliangrove.github.io/experiments/prior-only/shared/js/utils.js"></script>
+
+  <!--CSS-->
+  <link href="https://juliangrove.github.io/experiments/prior-only/shared/full-projects/jquery-ui/jquery-ui.min.css" rel="stylesheet" type="text/css"/>
+  <link href="https://juliangrove.github.io/experiments/prior-only/shared/css/cocolab-style.css" rel="stylesheet" type="text/css"/>
+
+  <style>
+    .sentence {
+      font-size: 1.3em;
+      text-align: center;
+      margin: 40px auto 30px auto;
+      max-width: 700px;
+    }
+    .question {
+      text-align: center;
+      font-weight: bold;
+      margin-bottom: 20px;
+    }
+    .comp_q {
+      font-size: 1.2em;
+      text-align: center;
+      margin: 40px auto 20px auto;
+    }
+    .scale {
+      width: 600px;
+      max-width: 90%;
+      margin: 0 auto 25px auto;
+    }
+    .scale_labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85em;
+      color: #555;
+      margin-bottom: 8px;
+    }
+    .scale_slider {
+      width: 100%;
+    }
+    /* cocolab's utils.make_slider sets an inline background on the whole
+       bar when it's clicked; !important keeps the bar grey so that only
+       the range (left of the handle) is turquoise. */
+    .scale .scale_slider.ui-slider {
+      height: 0.9em;
+      background: #eeeeee !important;
+      border: 1px solid #cccccc;
+      border-radius: 4px;
+    }
+    .scale .scale_slider .ui-slider-range {
+      background: #99d6eb !important;  /* cocolab-style.css makes it transparent */
+      border-radius: 4px 0 0 4px;
+      visibility: hidden;          /* no fill before the first click */
+    }
+    .scale .scale_slider.touched .ui-slider-range {
+      visibility: visible;
+    }
+    .scale .scale_slider .ui-slider-handle {
+      background: #687e95;
+      border: 1px solid #1f2d3a;
+      border-radius: 4px;
+      width: 1.4em;
+      height: 1.6em;
+      top: -0.4em;
+      margin-left: -0.7em;
+      cursor: pointer;
+    }
+    .comp_buttons, .feedback_part, .comp_feedback {
+      text-align: center;
+    }
+    .comp_buttons button {
+      margin: 0 15px;
+      min-width: 80px;
+    }
+    .feedback, .comp_feedback_text {
+      text-align: center;
+      font-style: italic;
+      margin: 20px auto;
+      max-width: 600px;
+    }
+    .practice_label {
+      color: gray;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-size: 0.8em;
+    }
+    #mustaccept, #checkbox_err {
+      display: none;
+      color: red;
+    }
+    .placeholder {
+      background: yellow;
+    }
+  </style>
+
+  <!-- experiment files -->
+  <script src="js/stims.js"></script>
+  <script src="js/template.js"></script>
+</head>
+
+<body onload="init();">
+  <noscript>This task requires JavaScript.</noscript>
+
+  <div class="slide" id="i0">
+    <p class="lead" style="color:orange">
+      You may do only one HIT in this batch. Submissions beyond the first will be rejected.
+    </p>
+
+    <input type="hidden" value="${hid}" name="hid" id="hid"/>
+
+    <p align="center">
+      <u>I confirm that I have read the above message and have not completed an
+      assignment in this HIT before.</u>
+      <input type="checkbox" id="checkbox" name="checkbox" value="checked"/>
+    </p>
+
+    <h3>Instructions</h3>
+
+    <p align="left">In this study, you will read short English sentences, one at a time.</p>
+
+    <p align="left">
+      Underneath each sentence, you will see a slider. Use the slider to show how natural the sentence sounds to you,
+      from "completely unnatural" (left) to "completely natural" (right).
+    </p>
+
+    <p align="left">
+      Some sentences will sound perfectly normal, some will sound strange, and many will
+      be somewhere in between. There are no right or wrong answers. We are interested in
+      your first impression, so please don't think about each sentence for too long.
+    </p>
+
+    <p align="left">
+      The sentences are deliberately vague (for example, "in a particular place"). Please
+      don't judge a sentence on whether it gives enough detail. Just judge whether it
+      sounds like something a native speaker of English could naturally say.
+    </p>
+
+    <p align="left">
+      After some sentences, you will be asked a simple yes/no question about the sentence
+      you just read, so please read each sentence carefully.
+    </p>
+
+    <p align="left">
+      Before the main part of the study begins, you will see three practice sentences.
+      The main part has <span class="n_trials"></span> sentences. The study will take about
+      <span class="placeholder">[X]</span> minutes and you will be paid
+      <span class="placeholder">[$X.XX]</span>.
+    </p>
+
+    <p>Thank you!</p>
+
+    <p id="legal">
+      <span>CALM-lab, University of Florida</span>
+    </p>
+
+    <button id="start_button" type="button">Start Experiment</button>
+    <p id="checkbox_err">Please tick the checkbox above to confirm before starting.</p>
+    <p id="mustaccept">Please accept the HIT before starting.</p>
+  </div>
+
+  <div class="slide" id="practice">
+    <p class="practice_label">Practice</p>
+    <p class="sentence"></p>
+    <div class="rating_part">
+      <p class="question">How natural is this sentence?</p>
+      <div class="scale">
+        <div class="scale_labels"><span>Completely unnatural</span><span>Completely natural</span></div>
+        <div id="practice_slider" class="scale_slider"></div>
+      </div>
+      <button onclick="_s.button()">Continue</button>
+      <div class="err">Please click on the slider before continuing.</div>
+    </div>
+    <div class="feedback_part">
+      <p class="feedback"></p>
+      <button onclick="_s.after_feedback()">Continue</button>
+    </div>
+    <div class="comp_part">
+      <p class="comp_q"></p>
+      <div class="comp_buttons">
+        <button onclick="_s.answer('Y')">Yes</button>
+        <button onclick="_s.answer('N')">No</button>
+      </div>
+      <div class="comp_feedback">
+        <p class="comp_feedback_text"></p>
+        <button onclick="_s.finish()">Continue</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide" id="end_practice">
+    <p class="big">That's the end of the practice.</p>
+    <p>The main part of the study starts now. Remember: there are no right or wrong
+      answers, so just go with your first impression.</p>
+    <button onclick="_s.button()">Start</button>
+  </div>
+
+  <div class="slide" id="one_slider">
+    <p class="sentence"></p>
+    <div class="rating_part">
+      <p class="question">How natural is this sentence?</p>
+      <div class="scale">
+        <div class="scale_labels"><span>Completely unnatural</span><span>Completely natural</span></div>
+        <div id="single_slider" class="scale_slider"></div>
+      </div>
+      <button onclick="_s.button()">Continue</button>
+      <div class="err">Please click on the slider before continuing.</div>
+    </div>
+    <div class="comp_part">
+      <p class="comp_q"></p>
+      <div class="comp_buttons">
+        <button onclick="_s.answer('Y')">Yes</button>
+        <button onclick="_s.answer('N')">No</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide" id="subj_info">
+    <div class="long_form">
+      <div class="subj_info_title">Demographic information</div>
+
+      <p align="left">Gender:
+        <select id="gender">
+          <option value=""></option>
+          <option value="Male">Male</option>
+          <option value="Female">Female</option>
+          <option value="Other">Other</option>
+        </select>
+      </p>
+
+      <p align="left">Age: <input type="text" id="age"/></p>
+
+      <p align="left">Native Language: <input type="text" id="language"/></p>
+      <label>(the language(s) spoken at home when you were a child)</label>
+
+      <p align="left">If English is your native language, is it AMERICAN English,
+        as opposed to e.g., INDIAN or AUSTRALIAN English?</p>
+      <select id="american">
+        <option value="-1"></option>
+        <option value="0">Yes</option>
+        <option value="1">No</option>
+      </select>
+
+      <p>Did you read the instructions and do you think you did the HIT correctly?</p>
+      <label><input type="radio" name="assess" value="No"/>No</label>
+      <label><input type="radio" name="assess" value="Yes"/>Yes</label>
+      <label><input type="radio" name="assess" value="Confused"/>I was confused</label>
+
+      <p align="left">We would be interested in any comments you have about this
+        experiment, including what you think is a fair price for the work you did:</p>
+      <textarea id="comments" rows="3" cols="50"></textarea>
+      <br/>
+      <button onclick="_s.submit()">Submit</button>
+    </div>
+  </div>
+
+  <div id="thanks" class="slide js">
+    <p class="big">Thank you for your time!</p>
+  </div>
+
+  <div class="progress">
+    <span>Progress:</span>
+    <div class="bar-wrapper">
+      <div class="bar" width="0%"></div>
+    </div>
+  </div>
+
+</body>
+</html>
