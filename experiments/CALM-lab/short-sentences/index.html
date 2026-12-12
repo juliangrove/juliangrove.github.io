@@ -110,6 +110,36 @@
       display: none;
       color: red;
     }
+    .consent_form {
+      max-width: 750px;
+      margin: 0 auto;
+      text-align: left;
+      line-height: 1.4;
+    }
+    .consent_form h3 {
+      text-align: center;
+    }
+    .consent_form li {
+      margin-bottom: 10px;
+    }
+    .consent_header td {
+      padding: 2px 15px 2px 0;
+      vertical-align: top;
+    }
+    .consent_buttons {
+      text-align: center;
+      margin: 25px 0 40px 0;
+    }
+    .consent_buttons button {
+      margin: 0 10px;
+    }
+    .consent_declined {
+      display: none;
+      text-align: center;
+    }
+    @media print {
+      .consent_buttons, .progress { display: none; }
+    }
     .placeholder {
       background: yellow;
     }
@@ -122,6 +152,92 @@
 
 <body onload="init();">
   <noscript>This task requires JavaScript.</noscript>
+
+  <div class="slide" id="consent">
+    <div class="consent_form">
+      <h3>Information about this research study</h3>
+
+      <table class="consent_header">
+        <tr><td><b>Title of Project:</b></td><td>Probabilistic models of linguistic inference judgments</td></tr>
+        <tr><td><b>Principal Investigator:</b></td><td>Julian Grove</td></tr>
+      </table>
+
+      <p>
+        Please read the information below carefully before you decide to participate in
+        this research study. <b>Your participation is voluntary. You can decide not to
+        participate or later decide to stop participating at any time without penalty or
+        lose any benefits that would normally be expected.</b>
+      </p>
+
+      <ol>
+        <li><b>Purpose of the Study:</b> The purpose of this research study is to learn
+          how people judge the naturalness of English sentences.</li>
+
+        <li><b>What will you be asked to do:</b> You will be asked to read short English
+          sentences, one at a time, and to rate how natural each one sounds using a slider.
+          After some sentences, you will answer a simple yes/no question about the sentence
+          you just read. At the end, you will be asked a few questions about yourself (such
+          as your age, gender, and native language).</li>
+
+        <li><b>Time Required:</b> It will take about <span class="placeholder">[X]</span>
+          minutes to participate in the research.</li>
+
+        <li><b>Research Benefits:</b> There are no direct benefits to you for being in this
+          study. There may be a benefit to others depending on the results of this study.</li>
+
+        <li><b>Research Risks:</b> There are no more than minimal risks to your participation.</li>
+
+        <li><b>Statement of Confidentiality:</b> Your participation in this research is
+          confidential. Information collected about you will be stored in computers with
+          security passwords or in locked filing cabinets. Only certain people have the
+          legal right to review these research records, and they will protect the secrecy
+          (confidentiality) of these records as much as the law allows. These people
+          include the researchers for this study, certain University of Florida officials,
+          and the Institutional Review Board (IRB; an IRB is a group of people who are
+          responsible for looking after the rights and welfare of people taking part in
+          research). Otherwise your research records will not be released without your
+          permission unless required by law or a court order. The researchers will not
+          share your name or other identifiable information about you if they publish,
+          present, or share the results this research.</li>
+
+        <li><b>Who to contact if you have questions or injured:</b> Please contact the
+          research team at <a href="mailto:ufcalmlab@gmail.com">ufcalmlab@gmail.com</a>
+          with questions or concerns about this study.</li>
+
+        <li><b>Voluntary Participation:</b> Your decision to be in this research is
+          voluntary. You do not have to do any study activities that you do not want to
+          take part in. You can stop at any time. If you decide you want to stop
+          participating in the research, you can let the research team know at any time by
+          emailing <a href="mailto:ufcalmlab@gmail.com">ufcalmlab@gmail.com</a>. If you
+          choose not to take part, this will have no effect on you or your relationships
+          with the University of Florida. If you have any questions about your rights as a
+          research subject, you can contact the Institutional Review Board at 352-273-9600.</li>
+      </ol>
+
+      <p>
+        Participation in the research implies that you have read the information in this
+        form and consent to take part in the research. Please save a copy of this form for
+        your records or future reference
+        (<a href="#" onclick="window.print(); return false;">print or save this page</a>).
+      </p>
+
+      <p>
+        If you want to participate in this research study, click the "I agree to
+        participate" button below. If you do not want to participate, you may simply close
+        this window or click the "I do not wish to participate" button.
+      </p>
+
+      <div class="consent_buttons">
+        <button onclick="_s.agree()">I agree to participate</button>
+        <button onclick="_s.decline()">I do not wish to participate</button>
+      </div>
+    </div>
+
+    <div class="consent_declined">
+      <p class="big">Thank you for your time.</p>
+      <p>You have chosen not to participate. You may now close this window.</p>
+    </div>
+  </div>
 
   <div class="slide" id="i0">
     <p class="lead" style="color:orange">
@@ -141,7 +257,7 @@
     <p align="left">In this study, you will read short English sentences, one at a time.</p>
 
     <p align="left">
-      Underneath each sentence, you will see a slider. Use the slider to show how natural the sentence sounds to you,
+      For each sentence, use the slider to show how natural the sentence sounds to you,
       from "completely unnatural" (left) to "completely natural" (right).
     </p>
 
@@ -170,10 +286,6 @@
     </p>
 
     <p>Thank you!</p>
-
-    <p id="legal">
-      <span>CALM-lab, University of Florida</span>
-    </p>
 
     <button id="start_button" type="button">Start Experiment</button>
     <p id="checkbox_err">Please tick the checkbox above to confirm before starting.</p>

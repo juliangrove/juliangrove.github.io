@@ -121,6 +121,19 @@ function rating_slide(name, slider_id, stims, is_practice) {
 function make_slides(f) {
   var slides = {};
 
+  slides.consent = slide({
+    name : "consent",
+    agree : function() {
+      exp.consent_time = new Date().toISOString();
+      exp.go(); // use exp.go() if and only if there is no "present" data.
+    },
+    decline : function() {
+      $("#consent .consent_form").hide();
+      $("#consent .consent_declined").show();
+      $(".progress").hide();
+    }
+  });
+
   slides.i0 = slide({
     name : "i0",
     start : function() {
@@ -171,6 +184,7 @@ function make_slides(f) {
         "list" : exp.list_label,
         "list_number" : exp.list_number,
         "condition" : exp.list_label,
+        "consent_time" : exp.consent_time,
         "comprehension_accuracy" : q_trials.length ? n_correct / q_trials.length : null,
         "subject_information" : exp.subj_data,
         "time_in_minutes" : (Date.now() - exp.startT) / 60000
@@ -240,7 +254,7 @@ function init() {
   };
 
   // blocks of the experiment:
-  exp.structure = ["i0", "practice", "end_practice", "one_slider", "subj_info", "thanks"];
+  exp.structure = ["consent", "i0", "practice", "end_practice", "one_slider", "subj_info", "thanks"];
 
   // make corresponding slides:
   exp.slides = make_slides(exp);
