@@ -1344,5 +1344,5 @@ var fillers = [
 var practice = [
   {item: "P1", sentence: "She yawned in a particular manner.", expected: "Far right (natural)", feedback: "This sentence sounds natural, so many people would move the slider to the right.", question: "Was her facial muscle involved?", answer: "Y"},
   {item: "P2", sentence: "He expanded in a particular way.", expected: "Far left (unnatural)", feedback: "\"He expanded\" sounds strange, so many would people might move the slider to the left.", question: "", answer: ""},
-  {item: "P3", sentence: "He malfunctioned on a particular occasion.", expected: "Middle", feedback: "Whether a person could be said to \"malfunction\" might depend on whether \"malfunction\" is interpreted metaphorically.", question: "Did he do a good job?", answer: "N"}
+    {item: "P3", sentence: "He malfunctioned on a particular occasion.", expected: "Middle", feedback: "Whether a person could be said to \"malfunction\" might depend on whether \"malfunction\" is interpreted metaphorically. Therefore, the sentence might be judged as either natural or unnatural.", question: "Did he do a good job?", answer: "N"}
 ];

@@ -261,20 +261,12 @@ function init() {
 
   exp.nQs = utils.get_exp_length(); // relies on structure and slides being defined
 
-  $(".slide").hide(); // hide everything
-
-  // make sure turkers have accepted HIT (or you're not in mturk),
-  // and that they ticked the one-HIT-only checkbox
-  $("#start_button").click(function() {
-    if (turk.previewMode) {
-      $("#mustaccept").show();
-    } else if (!$("#checkbox").is(":checked")) {
-      $("#checkbox_err").show();
-    } else {
-      $("#start_button").off("click");
-      exp.go();
-    }
-  });
+    $(".slide").hide(); // hide everything
+    
+    $("#start_button").click(function() {
+	$("#start_button").off("click");
+	exp.go();
+    });
 
   exp.go(); // show first slide
 }

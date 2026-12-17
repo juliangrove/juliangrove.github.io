@@ -106,10 +106,6 @@
       letter-spacing: 0.1em;
       font-size: 0.8em;
     }
-    #mustaccept, #checkbox_err {
-      display: none;
-      color: red;
-    }
     .consent_form {
       max-width: 750px;
       margin: 0 auto;
@@ -159,7 +155,7 @@
 
       <table class="consent_header">
         <tr><td><b>Title of Project:</b></td><td>Probabilistic models of linguistic inference judgments</td></tr>
-        <tr><td><b>Principal Investigator:</b></td><td>Julian Grove</td></tr>
+        <tr><td><b>Principal Investigator:</b></td><td>Julian Grove (University of Florida)</td></tr>
       </table>
 
       <p>
@@ -200,6 +196,13 @@
           share your name or other identifiable information about you if they publish,
           present, or share the results this research.</li>
 
+	<li><b>Secondary use of your de-identified research data:</b>
+	  If any identifiable information was collected as part of this research, it is
+	  possible that your research information, with all personally identifiable
+	  information removed, could be used for future research studies or distributed to
+	  another investigator for future research studies without additional informed
+	  consent from you or your legally authorized representative.</li>
+
         <li><b>Who to contact if you have questions or injured:</b> Please contact the
           research team at <a href="mailto:ufcalmlab@gmail.com">ufcalmlab@gmail.com</a>
           with questions or concerns about this study.</li>
@@ -222,6 +225,11 @@
       </p>
 
       <p>
+	The study will take about <span class="placeholder">[X]</span> minutes, and you will be paid
+	<span class="placeholder">[$X.XX]</span>.
+      </p>
+      
+      <p>
         If you want to participate in this research study, click the "I agree to
         participate" button below. If you do not want to participate, you may simply close
         this window or click the "I do not wish to participate" button.
@@ -240,18 +248,6 @@
   </div>
 
   <div class="slide" id="i0">
-    <p class="lead" style="color:orange">
-      You may do only one HIT in this batch. Submissions beyond the first will be rejected.
-    </p>
-
-    <input type="hidden" value="${hid}" name="hid" id="hid"/>
-
-    <p align="center">
-      <u>I confirm that I have read the above message and have not completed an
-      assignment in this HIT before.</u>
-      <input type="checkbox" id="checkbox" name="checkbox" value="checked"/>
-    </p>
-
     <h3>Instructions</h3>
 
     <p align="left">In this study, you will read short English sentences, one at a time.</p>
@@ -280,16 +276,12 @@
 
     <p align="left">
       Before the main part of the study begins, you will see three practice sentences.
-      The main part has <span class="n_trials"></span> sentences. The study will take about
-      <span class="placeholder">[X]</span> minutes and you will be paid
-      <span class="placeholder">[$X.XX]</span>.
+      The main part has <span class="n_trials"></span> sentences.
     </p>
 
     <p>Thank you!</p>
 
     <button id="start_button" type="button">Start Experiment</button>
-    <p id="checkbox_err">Please tick the checkbox above to confirm before starting.</p>
-    <p id="mustaccept">Please accept the HIT before starting.</p>
   </div>
 
   <div class="slide" id="practice">
@@ -374,7 +366,7 @@
         <option value="1">No</option>
       </select>
 
-      <p>Did you read the instructions and do you think you did the HIT correctly?</p>
+      <p>Did you read the instructions and do you think you did the study correctly?</p>
       <label><input type="radio" name="assess" value="No"/>No</label>
       <label><input type="radio" name="assess" value="Yes"/>Yes</label>
       <label><input type="radio" name="assess" value="Confused"/>I was confused</label>
